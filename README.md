@@ -7,7 +7,7 @@
 [![Checks](https://github.com/tonigineer/advent-of-code/actions/workflows/checks.yml/badge.svg)](https://github.com/tonigineer/advent-of-code/actions/workflows/checks.yml) 
 ![GitHub last commit](https://img.shields.io/github/last-commit/tonigineer/advent-of-code)
 ![Repo Size](https://img.shields.io/github/repo-size/tonigineer/Advent-Of-Code)
-![Badge](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2Ftonigineer22%2FAdvent-Of-Code&label=Hits&icon=github&color=%2320c997&message=&style=flat&tz=UTC)
+![Badge](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2Ftonigineer%2FAdvent-Of-Code&label=Hits&icon=github&color=%2320c997&message=&style=flat&tz=UTC)
 
 > <cite> [Advent of Code](https://adventofcode.com/)
 >
@@ -33,6 +33,14 @@ just --list                   # Show all recipes
 Input files are downloaded automatically. To enable this, create a file named
 `adventofcode.session` in the project root containing your Advent of Code session
 cookie. Timings are `cargo bench` averages measured on an Intel Core i9-13900K.
+
+### [2026](https://adventofcode.com/2026) — 4 ⭐
+
+| Day                                         | Day                                         | Day                                         |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| [Day 01](src/year2026/day01.rs) [1.2842 ns] | [Day 02](src/year2026/day02.rs) [19.623 µs] |                                             |
+
+
 
 ### [2025](https://adventofcode.com/2025) — 24 ⭐
 

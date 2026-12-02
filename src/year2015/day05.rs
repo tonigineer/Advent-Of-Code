@@ -28,10 +28,10 @@ pub fn parse(input: &str) -> (usize, usize) {
 
         let mut last_pair = (b'0', b'0');
 
-        let padded_line = line.as_bytes().iter().chain([b'^', b'$'].iter());
+        let padded_line = line.as_bytes().iter().chain(b"^$".iter());
 
         for (a, b, c) in padded_line.tuple_windows() {
-            if [b'a', b'e', b'i', b'o', b'u'].contains(a) {
+            if b"aeiou".contains(a) {
                 first += 1;
             }
 
