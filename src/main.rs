@@ -1,11 +1,12 @@
 use aoc::common::ansi::*;
 use aoc::common::input::read_puzzle_input;
 use aoc::common::parse::*;
-use aoc::*;
 
 use std::env::args;
-use std::iter::empty;
 use std::time::{Duration, Instant};
+
+// From build.rs - `with_puzzles!` lists every `src/yearYYYY/dayDD.rs`.
+include!(concat!(env!("OUT_DIR"), "/puzzles.rs"));
 
 struct Puzzle {
     day: u32,
@@ -19,10 +20,8 @@ fn main() {
     let mut iter = joined.parse_uint_iter::<u32>();
     let (year, day) = (iter.next(), iter.next());
 
-    let (stars, duration) = empty()
-        .chain(year2015())
-        .chain(year2024())
-        .chain(year2025())
+    let (stars, duration) = puzzles()
+        .into_iter()
         .filter(|puzzle| year.is_none_or(|y| y == puzzle.year))
         .filter(|puzzle| day.is_none_or(|d| d == puzzle.day))
         .fold((0, Duration::ZERO), |(stars, duration), Puzzle { year, day, wrapper }| {
@@ -60,14 +59,14 @@ fn output_summary_line(year: &u32, day: &u32, elapsed: &Duration, part1: &str, p
     println!();
 }
 
-macro_rules! season {
-    ($year:tt $($day:tt),*) => {
-        fn $year() -> Vec<Puzzle> {
-            vec![$({
+macro_rules! puzzles {
+    ($($year:ident [$($day:ident),*]),* $(,)?) => {
+        fn puzzles() -> Vec<Puzzle> {
+            vec![$($({
                 let year: u32 = stringify!($year).parse_uint::<u32>();
                 let day: u32 = stringify!($day).parse_uint::<u32>();
                 let wrapper = |data: String| {
-                    use $year::$day::*;
+                    use aoc::$year::$day::*;
 
                     let input = parse(&data);
                     let part1 = part1(&input);
@@ -77,26 +76,9 @@ macro_rules! season {
                 };
 
                 Puzzle { year, day, wrapper }
-            },)*]
+            },)*)*]
         }
     }
 }
 
-season!(year2015
-    day01, day02, day03, day04, day05, day06, day07, day08,
-    day09, day10, day11, day12, day13, day14, day15, day16,
-    day17, day18, day19, day20, day21, day22, day23, day24,
-    day25
-);
-
-season!(year2024
-    day01, day02, day03, day04, day05, day06, day07, day08,
-    day09, day10, day11, day12, day13, day14, day15, day16,
-    day17, day18, day19, day20, day21, day22, day23, day24,
-    day25
-);
-
-season!(year2025
-    day01, day02, day03, day04, day05, day06, day07, day08,
-    day09, day10, day11, day12
-);
+with_puzzles!(puzzles);

@@ -15,18 +15,19 @@
 
 ## How to
 
-All necessary Cargo commands are wrapped in a convenient **Makefile**. During the event, the `make` command is especially handy for quickly testing and solving each day's puzzle.
+All necessary Cargo commands are wrapped in a convenient **justfile** (run with [just](https://github.com/casey/just)). During the event, the `just` command is especially handy for quickly testing and solving each day's puzzle.
 
 ```bash
-make                          # Test and solve today's puzzle automatically
-make new                      # Create boilerplate files for today's DAY and YEAR
+just                          # Test and solve today's puzzle automatically
+just new                      # Create boilerplate files for today's puzzle
 
-make 03                       # Test + solve Day 03 (for current year)
-make test DAY=05              # Run only tests for Day 05 (for current year)
-make solve YEAR=2023 DAY=14   # Solve Day 14 for Year 2023
-make bench YEAR=2024          # Benchmark entire Year
+just day 3                    # Test + solve Day 03 (for current year)
+just test 5                   # Run only tests for Day 05 (for current year)
+just solve 14 2023            # Solve Day 14 for Year 2023
+just bench 2024               # Benchmark entire Year
 
-make checks                   # Run clippy and fmt with cargo
+just checks                   # Run clippy and fmt with cargo
+just --list                   # Show all recipes
 ```
 
 Input files are downloaded automatically. To enable this, create a file named

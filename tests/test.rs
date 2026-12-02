@@ -1,24 +1,10 @@
+// From build.rs - `with_tests!` lists every `tests/yearYYYY/dayDD.rs`.
+include!(concat!(env!("OUT_DIR"), "/puzzles.rs"));
+
 macro_rules! test {
-    ($year:tt $($day:tt),*) => {
+    ($($year:ident [$($day:ident),*]),* $(,)?) => {$(
         pub mod $year {$(pub mod $day;)*}
-    }
+    )*}
 }
 
-test!(year2015
-    day01, day02, day03, day04, day05, day06, day07, day08,
-    day09, day10, day11, day12, day13, day14, day15, day16,
-    day17, day18, day19, day20, day21, day22, day23, day24,
-    day25
-);
-
-test!(year2024
-    day01, day02, day03, day04, day05, day06, day07, day08,
-    day09, day10, day11, day12, day13, day14, day15, day16,
-    day17, day18, day19, day20, day21, day22, day23, day24,
-    day25
-);
-
-test!(year2025
-    day01, day02, day03, day04, day05, day06, day07, day08,
-    day09, day10, day11, day12
-);
+with_tests!(test);
