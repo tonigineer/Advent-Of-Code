@@ -79,20 +79,28 @@ all:
 bench year=this_year:
     cargo bench -- year{{ year }}
 
+# CI (.github/workflows/checks.yml) runs rustfmt and clippy on the latest stable,
+# so fmt, lint and check update to it first and report the same problems.
+
 # Format every Rust file
 [group('project')]
-fmt:
-    cargo fmt -- {{ rs_files }}
+fmt: stable
+    cargo +stable fmt -- {{ rs_files }}
 
 # Run clippy
 [group('project')]
-lint:
-    cargo clippy --all-targets --all-features -- --deny warnings
+lint: stable
+    cargo +stable clippy --all-targets --all-features -- --deny warnings
 
 # Check formatting and run clippy
 [group('project')]
 check: lint
-    cargo fmt --check -- {{ rs_files }}
+    cargo +stable fmt --check -- {{ rs_files }}
+
+# Update the stable toolchain to match CI (a failed update, e.g. offline, is ignored)
+[private]
+stable:
+    -@rustup --quiet update stable --no-self-update
 
 # Remove build artifacts
 [group('project')]

@@ -9,7 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: rustup install nightly --profile default
-      - run: rustup default nightly
+      - run: rustup update stable --no-self-update && rustup default stable
       - run: cargo fmt --check -- `find . -name "*.rs"`
       - run: cargo clippy --all-targets --all-features -- --deny warnings

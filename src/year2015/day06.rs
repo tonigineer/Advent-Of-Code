@@ -68,24 +68,27 @@ impl Grid {
     }
 
     fn apply_instruction(&mut self, inst: Instruction, part2: bool) {
-        for r in inst.start.1..=inst.end.1 {
-            for c in inst.start.0..=inst.end.0 {
+        let (c0, r0) = inst.start;
+        let (c1, r1) = inst.end;
+
+        for row in &mut self.grid[r0..=r1] {
+            for light in &mut row[c0..=c1] {
                 if part2 {
                     match inst.command.as_str() {
                         "turn off" => {
-                            if self.grid[r][c] > 0 {
-                                self.grid[r][c] -= 1
+                            if *light > 0 {
+                                *light -= 1
                             }
                         }
-                        "turn on" => self.grid[r][c] += 1,
-                        "toggle" => self.grid[r][c] += 2,
+                        "turn on" => *light += 1,
+                        "toggle" => *light += 2,
                         _ => panic!("Command not implemented."),
                     }
                 } else {
                     match inst.command.as_str() {
-                        "turn off" => self.grid[r][c] = 0,
-                        "turn on" => self.grid[r][c] = 1,
-                        "toggle" => self.grid[r][c] = (self.grid[r][c] + 1) % 2,
+                        "turn off" => *light = 0,
+                        "turn on" => *light = 1,
+                        "toggle" => *light = (*light + 1) % 2,
                         _ => panic!("Command not implemented."),
                     }
                 }

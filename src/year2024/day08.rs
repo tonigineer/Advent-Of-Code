@@ -21,14 +21,14 @@ fn solve(input: &str, part2: bool) -> u32 {
     let grid: Grid<char> = input.into();
     let mut antennas: HashMap<char, Vec<(isize, isize)>> = HashMap::new();
 
-    for r in 0..grid.rows {
-        for c in 0..grid.cols {
-            if grid.data[r][c] == '.' {
+    for (r, row) in grid.data.iter().enumerate() {
+        for (c, &cell) in row.iter().enumerate() {
+            if cell == '.' {
                 continue;
             }
 
             antennas
-                .entry(grid.data[r][c])
+                .entry(cell)
                 .and_modify(|v| v.push((c as isize, r as isize)))
                 .or_insert(vec![(c as isize, r as isize)]);
         }

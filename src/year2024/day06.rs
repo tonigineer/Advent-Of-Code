@@ -18,9 +18,9 @@ pub fn part2(input: &str) -> u32 {
 }
 
 fn find_guard(grid: &Grid<char>) -> (isize, isize) {
-    for r in 0..grid.rows {
-        for c in 0..grid.cols {
-            if grid.data[r][c] == '^' {
+    for (r, row) in grid.data.iter().enumerate() {
+        for (c, &cell) in row.iter().enumerate() {
+            if cell == '^' {
                 return (c as isize, r as isize);
             }
         }
