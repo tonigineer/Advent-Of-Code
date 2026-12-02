@@ -14,7 +14,7 @@ pub fn part1(input: &str) -> u64 {
         .chars()
         .fold(('r', 0), |acc, x| {
             let new_dist = (order[&x] as i64 - order[&acc.0] as i64).rem_euclid(6);
-            let dist = acc.1 + if &x == &acc.0 { 6 } else { new_dist };
+            let dist = acc.1 + if x == acc.0 { 6 } else { new_dist };
             (x, dist)
         })
         .1 as u64
@@ -29,7 +29,7 @@ pub fn part2(input: &str) -> u64 {
     ['v', 'b', 'g', 'y', 'o']
         .iter()
         .fold((counts[&'r'] * 6, 1), |acc, x| {
-            let Some(n) = counts.get(&x) else {
+            let Some(n) = counts.get(x) else {
                 return (acc.0, acc.1 + 1);
             };
             (acc.0 + n * 6 - acc.1, 1)

@@ -7,7 +7,7 @@
 [![Checks](https://github.com/tonigineer/advent-of-code/actions/workflows/checks.yml/badge.svg)](https://github.com/tonigineer/advent-of-code/actions/workflows/checks.yml) 
 ![GitHub last commit](https://img.shields.io/github/last-commit/tonigineer/advent-of-code)
 ![Repo Size](https://img.shields.io/github/repo-size/tonigineer/Advent-Of-Code)
-![Badge](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2Ftonigineer%2FAdvent-Of-Code&label=Hits&icon=github&color=%2320c997&message=&style=flat&tz=UTC)
+![Hits](https://visitor-badge.laobi.icu/badge?page_id=tonigineer.Advent-Of-Code&left_text=Hits&right_color=%2320c997)
 
 > <cite> [Advent of Code](https://adventofcode.com/)
 >
