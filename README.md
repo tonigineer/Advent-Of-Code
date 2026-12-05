@@ -34,11 +34,12 @@ Input files are downloaded automatically. To enable this, create a file named
 `adventofcode.session` in the project root containing your Advent of Code session
 cookie. Timings are `cargo bench` averages measured on an Intel Core i9-13900K.
 
-### [2026](https://adventofcode.com/2026) — 4 ⭐
+### [2026](https://adventofcode.com/2026) — 10 ⭐
 
 | Day                                         | Day                                         | Day                                         |
 | ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
-| [Day 01](src/year2026/day01.rs) [1.2842 ns] | [Day 02](src/year2026/day02.rs) [19.623 µs] |                                             |
+| [Day 01](src/year2026/day01.rs) [1.2842 ns] | [Day 02](src/year2026/day02.rs) [19.623 µs] | [Day 03](src/year2026/day03.rs) [5.3923 ms] |
+| [Day 04](src/year2026/day04.rs) [1.0557 s]  | [Day 05](src/year2026/day05.rs) [10.444 ms] |                                             |
 
 
 
