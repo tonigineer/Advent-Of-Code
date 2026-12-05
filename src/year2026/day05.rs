@@ -84,7 +84,9 @@ pub fn part2(microwave: &Microwave) -> i64 {
             .flat_map(|&s| microwave.buttons.iter().map(move |b| Microwave::step(b, s)))
             .filter(|&s| s < 10_000)
             .collect();
-        if states.len() == before { break; }
+        if states.len() == before {
+            break;
+        }
     }
     states.iter().sum()
 }

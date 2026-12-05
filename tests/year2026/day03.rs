@@ -14,7 +14,6 @@ const EXAMPLE_2: &str = "#######
 #######
 #######";
 
-
 #[test]
 fn part1_test() {
     let input = parse(EXAMPLE);

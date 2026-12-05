@@ -7,8 +7,7 @@ use crate::common::{grid::Grid, position::Position};
 type InputParsed = Grid<u8>;
 
 pub fn parse(input: &str) -> Grid<u8> {
-    let grid = Grid::from(input.trim());
-    grid
+    Grid::from(input.trim())
 }
 
 pub fn part1(grid: &InputParsed) -> u64 {
@@ -57,10 +56,12 @@ pub fn part2(grid: &InputParsed) -> u64 {
                         let bl = Position::new(c - dr, r + dc);
                         let br = Position::new(nc - dr, nr + dc);
 
-                        if grid.contains(bl) && grid.contains(br) {
-                            if grid[bl] == b'#' && grid[br] == b'#' {
-                                num_squares += 1;
-                            }
+                        if grid.contains(bl)
+                            && grid.contains(br)
+                            && grid[bl] == b'#'
+                            && grid[br] == b'#'
+                        {
+                            num_squares += 1;
                         }
                     }
                 }

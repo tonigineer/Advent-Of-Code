@@ -21,7 +21,7 @@ pub fn part1(input: &str) -> u64 {
             // Iterate over barcode and add chars to set at indices.
             for (i, c) in line.chars().enumerate() {
                 let idx = i.rem_euclid(map.len());
-                    map.entry(idx).and_modify(|e| {
+                map.entry(idx).and_modify(|e| {
                     e.insert(c);
                 });
             }
