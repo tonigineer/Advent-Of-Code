@@ -1,8 +1,8 @@
 # Advent of Code: `just` solves today's puzzle, `just --list` shows every recipe.
 #
-#   just day 7            create, test and solve day 7 of this year
-#   just test 5           run the tests for day 5
-#   just solve 14 2023    solve day 14 of 2023
+# just day 7 create, test and solve day 7 of this year
+# just test 5 run the tests for day 5
+# just solve 14 2023 solve day 14 of 2023
 #
 # Days can be written as 7 or 07.
 
@@ -23,8 +23,8 @@ rs_files := "$(find . -path ./target -prune -o -name '*.rs' -print)"
 default:
     #!/usr/bin/env bash
     set -euo pipefail
-    if [[ {{ month }} == 12 ]] && (( 10#{{ today }} <= 25 )); then
-        exec "{{ just_executable() }}" --justfile "{{ justfile() }}" day
+    if [[ {{ month }} == 12 ]] && (( 10#{{ today }} <= {{ if this_year =~ '^(2025|2026)$' { '12' } else { '25' } }} )); then
+    exec "{{ just_executable() }}" --justfile "{{ justfile() }}" day
     fi
     exec "{{ just_executable() }}" --justfile "{{ justfile() }}" --list
 
@@ -39,10 +39,10 @@ new day=today year=this_year: (check-day day)
     set -euo pipefail
     d={{ if day =~ '^[1-9]$' { '0' + day } else { day } }}
     create() {
-        if [[ -e $2 ]]; then echo "Skip $2 (exists)"; return; fi
-        mkdir -p "$(dirname "$2")"
-        sed -e "s/YYYY/{{ year }}/g" -e "s/DD/$d/g" "$1" > "$2"
-        echo "Created $2"
+    if [[ -e $2 ]]; then echo "Skip $2 (exists)"; return; fi
+    mkdir -p "$(dirname "$2")"
+    sed -e "s/YYYY/{{ year }}/g" -e "s/DD/$d/g" "$1" > "$2"
+    echo "Created $2"
     }
     create templates/solution.rs "src/year{{ year }}/day$d.rs"
     create templates/test.rs "tests/year{{ year }}/day$d.rs"
@@ -57,10 +57,18 @@ test day=today year=this_year: (check-day day)
 solve day=today year=this_year: (check-day day)
     cargo run --release year{{ year }}::day{{ if day =~ '^[1-9]$' { '0' + day } else { day } }}
 
-# Stop unless the day is 1 to 25 (written as 7 or 07)
+# Stop unless the day is 1 to the year's last day (written as 7 or 07)
 [private]
-check-day day:
-    @{{ if day =~ '^(0?[1-9]|1[0-9]|2[0-5])$' { "true" } else { error("day must be 1 to 25, got '" + day + "'") } }}
+check-day day year=this_year:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    d={{ if day =~ '^[1-9]$' { '0' + day } else { day } }}
+    max=25
+    {{ if year =~ '^(2025|2026)$' { "max=12" } else { "" } }}
+    if [[ ! $d =~ ^(0[1-9]|[1-9]|1[0-9]|2[0-5])$ ]] || (( 10#$d > max )); then
+    echo "error: day must be 1 to $max, got '{{ day }}'" >&2
+    exit 1
+    fi
 
 # Test and solve every day of a year
 [group('more days')]
