@@ -68,7 +68,28 @@ impl From<&str> for Grid<u8> {
     }
 }
 
-impl<T> Grid<T> {
+impl<T: Default + Clone> Grid<T> {
+    /// Creates a new grid with the given dimensions, where every cell
+    /// is set to `T::default()`.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use aoc::common::{grid::*,position::*};
+    ///
+    /// let grid: Grid<u8> = Grid::new(3, 2);
+    /// assert_eq!(grid.width(), 3);
+    /// assert_eq!(grid.height(), 2);
+    /// assert!(grid.contains(Position::new(2, 1)));
+    /// ```
+    pub fn new(width: usize, height: usize) -> Self {
+        Self {
+            width: width as i32,
+            height: height as i32,
+            bytes: vec![T::default(); (width * height) as usize],
+        }
+    }
+
     /// Returns the width of the grid (number of columns).
     ///
     /// # Examples
